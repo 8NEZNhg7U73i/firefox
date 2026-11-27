@@ -2,7 +2,9 @@ name: "Build Custom Windows Firefox on Linux"
 
 on:
   workflow_dispatch:
-
+  push:
+    branches: [esr153]
+    
 jobs:
   build-windows-firefox:
     runs-on: ubuntu-latest
