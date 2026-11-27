@@ -1,0 +1,30 @@
+ name: Build Custom Windows Firefox on Linux
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows-firefox:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Copy custom mozconfig
+        run: cp custom_mozconfig .mozconfig
+
+      - name: Bootstrap build environment
+        run: ./mach --no-interactive bootstrap --application-choice=browser
+
+      - name: Build Firefox for Windows
+        run: ./mach build
+
+      - name: Package installer/archive
+        run: ./mach package
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firefox-windows-x64
+          path: obj-*/dist/target.zip
+
